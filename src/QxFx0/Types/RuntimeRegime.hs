@@ -96,7 +96,15 @@ currentMathVersion :: Int
 -- attribution verb with a name-like subject) resolves to the neutral
 -- vector.  Measured in
 -- @docs\/closure\/USER_REGIME_MENTION_VS_USE_PREREG_2026-11-16.md@.
-currentMathVersion = 6
+-- v7 (2026-11-28): state-integrity scale fixed (ADR-0057, P5-A) —
+-- documentary only: one unit is one weighted nat of the log1p
+-- functional, the structural reference is
+-- R0(m,c) = log1p(m) + 0.5*log1p(c) (a function of the installed
+-- resources), and the measured operational reference is R* = 14.5201
+-- on the 200-turn probe.  No threshold, consumer or wire key changes;
+-- the seven floors stay 0.0-7.0.  Measured in
+-- @docs\/closure\/P5_SCALE_PREREG_2026-11-28.md@.
+currentMathVersion = 7
 
 -- | Current CTS constitution version.
 -- Initial value 44 = CTS-44 (commitment promotion).

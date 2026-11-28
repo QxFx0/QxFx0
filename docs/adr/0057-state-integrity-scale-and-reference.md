@@ -1,7 +1,10 @@
 # ADR-0057: State-integrity scale — unit and reference blanket
 
-- **Status**: Proposed (owner decisions signed 2026-11-28: interpretation A
-  and the reference definition in §3; implementation pending)
+- **Status**: Accepted (2026-11-28; owner decisions signed 2026-11-28:
+  interpretation A and the reference definition in §3; implementation landed
+  in the same change set — pre-registration
+  `docs/closure/P5_SCALE_PREREG_2026-11-28.md`, result
+  `docs/closure/P5_SCALE_RESULT_2026-11-28.md`)
 - **Date**: 2026-11-28
 - **Refines**:
   - [ADR-0007 — Dual-mode conatus-aware architecture](./0007-dual-mode-conatus.md)
@@ -48,6 +51,14 @@ subject of the plan is this scalar.
 Source: `reports/eval_runs/p4-contour-20261126/capture.db`, degraded mode,
 probe corpus `spec/eval/p2_baseline_2026-11-18.tsv` (sha256 `49b6d6c3…444b7`).
 It is a probe, not a sample.
+
+The strict capture `p1-strict-20261128` of the same corpus reproduces the same
+ten distinct values (`ccMorphology` 12.89600466298812, `ccIdentity`
+1.1989476363991853, `ccPenalty`/`ccSelfDivergence` 0, min 14.0949523, median
+14.520102, max 14.6705986). It derives `m = 398 715`, not 398 713; `R0` moves
+by 5·10⁻⁶, which crosses no floor and no tolerance that matters. The exact
+evaluation is `R0 = 14.0949523`, documented as `14.0949` (truncated) and
+`14.0950` (rounded) in different places.
 
 ### 1.2 The defect
 
@@ -129,19 +140,33 @@ that state explicit and measurable instead of implicit.
   meaning of frozen keys; P2 measured one continuous consumer, which does not
   justify a wire migration.
 
-## 6. Verification (to be pre-registered before the code change)
+## 6. Verification (pre-registered 2026-11-28, measured)
 
-1. The 200-turn census reproduces §1.1 (min/median/max, 10 distinct values).
-2. Reachability stays 0/200 on all seven floors.
-3. Two captures differ only in `rrMathVersion` / `trcRegimeVersion`
-   (`scripts/eval/trace_equivalence.py` with the version paths ignored).
-4. `render_snapshots.py --check` 11/11.
-5. Unit / fast / property / integration green; docs gate green.
-6. Red check: a test pinning `R0` fails if `R0` is computed from a different
-   `(m,c)`, so the "reference" cannot silently become a magic number.
+Pre-registration: `docs/closure/P5_SCALE_PREREG_2026-11-28.md`.
+
+1. The 200-turn census reproduces §1.1 — **PASS** on the degraded P4 census,
+   and the strict capture `p1-strict-20261128` reproduces the same ten distinct
+   values (see §1.1). The derived `m` is 398 715, not 398 713; the `R0`
+   difference is 5·10⁻⁶ and no floor moves.
+2. Reachability stays 0/200 on all seven floors — **PASS** (pre-P5 capture;
+   P5 changes no consumer).
+3. Two captures differ only in `rrMathVersion` / `trcRegimeVersion` —
+   **PASS**: 12/12 traces identical under the comparator's default ignores
+   plus `trcRegimeVersion`; without that ignore the only differing path is
+   `trcRegimeVersion: 6 != 7` on all 12, and 12/12 surfaces are byte-identical.
+4. `render_snapshots.py --check` 11/11 — **PASS**.
+5. Unit / fast / property / integration green; docs gate green — **PASS**
+   (numbers in the result document).
+6. Red check — **PASS after one finding**. The first attempt (a pin expecting
+   `R0` from the wrong `m` at 1e-4) did **not** fail: a one-unit `m` error is
+   2.5·10⁻⁶, below the tolerance. The pin now asserts the closed form at
+   1e-12; the same mutation then fails exactly that one pin.
 
 ## 7. Non-claims
 
 This ADR does not calibrate the floors, does not claim the scalar is a
 measured psychological quantity, and does not upgrade any M6-FELT, M7,
-500-prompt or release claim. The 200-turn numbers are a degraded-mode probe.
+500-prompt or release claim. The 200-turn numbers come from two probe
+corpora (a degraded census and a strict capture), not samples. The `3.0`
+example remains wrong in spirit until interpretation B; it is not silently
+recalibrated here.

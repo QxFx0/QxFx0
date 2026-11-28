@@ -68,6 +68,8 @@ module QxFx0.Self.StateIntegrity
   , StateIntegrity (..)
   , computeStateIntegrityEnergy
   , computeStateIntegrityEnergyWith
+    -- * Reference
+  , referenceStateIntegrity
     -- * Gradient
   , StateIntegrityGradient (..)
   , computeStateIntegrityGradient
@@ -137,6 +139,30 @@ computeStateIntegrityEnergyWith w b violations =
         { siScalar     = mComp + cComp + tComp + penalty
         , siComponents = comps
         }
+
+-- | The structural reference \(R_0(m,c)\) of the state-integrity scale.
+--
+-- One unit of 'siScalar' is one /weighted nat/ of the @log1p@ functional:
+-- the component weights are the multipliers (1.0 / 0.5 / 0.25) and a
+-- violated invariant subtracts 10 units.  The scale has no zero at the
+-- origin of a healthy runtime: with no violations, no self-divergence and
+-- no completed turns the scalar is already
+--
+-- \[
+-- R_0(m,c) = w_m \cdot \log(1+m) + w_c \cdot \log(1+c),
+-- \]
+--
+-- where \(m\) is the installed morphology size and \(c\) the identity-claim
+-- count.  \(R_0\) is therefore a function of the installed resources, not a
+-- global constant (ADR-0057).  The 2026-11-28 strict capture measured
+-- \(m = 398\,715\), \(c = 10\), hence \(R_0 = 14.0949\).
+--
+-- Negative inputs are clamped to zero, so the function is total on 'Int'.
+referenceStateIntegrity :: Int -> Int -> Double
+referenceStateIntegrity m c =
+  let w = defaultStateIntegrityWeights
+   in siwMorphology w * log1p (fromIntegral (max 0 m))
+        + siwIdentity w * log1p (fromIntegral (max 0 c))
 
 -- | Compute the gradient of the smooth part of state integrity at a blanket,
 -- using 'defaultStateIntegrityWeights'. Independent of the violation set.

@@ -22,6 +22,8 @@ module Test.Suite.SelfStateIntegrity
 
 import Test.HUnit (Test (..), assertBool, assertFailure)
 
+import GHC.Float (log1p)
+
 import QxFx0.Self.StateIntegrity
   ( StateIntegrityComponents (..)
   , StateIntegrity (..)
@@ -29,6 +31,7 @@ import QxFx0.Self.StateIntegrity
   , StateIntegrityWeights (..)
   , computeStateIntegrityEnergy
   , computeStateIntegrityEnergyWith
+  , referenceStateIntegrity
   , computeStateIntegrityGradient
   , computeStateIntegrityGradientWith
   , stateIntegrityViolationPenalty
@@ -233,4 +236,54 @@ selfStateIntegrityTests =
           ("doubled smooth weights must double the scalar; got "
             <> show (siScalar ce1) <> " and " <> show (siScalar ce2))
           (approxEqual 1e-9 (siScalar ce2) (2 * siScalar ce1))
+
+  , TestLabel "reference R0: measured runtime point" $
+      TestCase $ do
+        -- Closed form at 1e-12: this is the discriminating assertion.  The
+        -- literal 14.0949 below is only the four-decimal measured point and
+        -- cannot see a one-unit error in m (2.5e-6 < 1e-4) -- the first red
+        -- check proved that the hard way (P5 result, finding F1).
+        assertBool
+          ("R0(398713,10) must equal log1p(398713) + 0.5*log1p(10); got "
+            <> show (referenceStateIntegrity 398713 10))
+          (approxEqual 1e-12 (referenceStateIntegrity 398713 10)
+            (log1p 398713 + 0.5 * log1p 10))
+        assertBool
+          ("R0(398713,10) must be 14.0949 to 1e-4; got " <> show (referenceStateIntegrity 398713 10))
+          (approxEqual 1e-4 (referenceStateIntegrity 398713 10) 14.0949)
+
+  , TestLabel "reference R0: zero at the empty blanket" $
+      TestCase $
+        assertBool "R0(0,0) must be 0"
+          (referenceStateIntegrity 0 0 == 0)
+
+  , TestLabel "reference R0: negative inputs clamp" $
+      TestCase $
+        assertBool "negative inputs must clamp to zero"
+          (referenceStateIntegrity (-5) (-5) == referenceStateIntegrity 0 0)
+
+  , TestLabel "reference R0: monotone in morphology" $
+      TestCase $
+        assertBool "R0 must grow with m"
+          (referenceStateIntegrity 100 10 < referenceStateIntegrity 200 10)
+
+  , TestLabel "reference R0: monotone in identity" $
+      TestCase $
+        assertBool "R0 must grow with c"
+          (referenceStateIntegrity 100 1 < referenceStateIntegrity 100 2)
+
+  , TestLabel "reference R0: a different (m,c) is a different reference" $
+      TestCase $
+        assertBool "R0 must not be a magic constant"
+          (referenceStateIntegrity 398713 10 /= referenceStateIntegrity 398712 10)
+
+  , TestLabel "reference R0 equals the functional at zero history" $
+      TestCase $ do
+        let b = baseBlanket { sbTurnCount = 0 }
+            ce = computeStateIntegrityEnergy b []
+        assertBool
+          ("R0 must equal siScalar at t=0; got " <> show (siScalar ce))
+          (approxEqual 1e-12 (siScalar ce)
+            (referenceStateIntegrity
+              (sbMorphologyTotalSize b) (sbIdentityClaimsCount b)))
   ]
