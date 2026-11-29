@@ -1,0 +1,66 @@
+{
+  "file": "brain_kb.jsonl",
+  "status": "external, gitignored, not tracked",
+  "publication": "private by decision P6-D1 (2026-11-29); publication of the raw file or the substrate subset is deferred until an ownership/license determination and a content review",
+  "size_bytes": 44158109,
+  "lines": 53146,
+  "parsed_entries": 53146,
+  "parse_errors": 0,
+  "sha256": "68e6ca17bb5c371d88fb41d76eb2e15f4e58a8241c919c2ecb83f9c35b7cfd4d",
+  "measured_at": "2026-11-29",
+  "installed_at": "2026-09-21",
+  "layer_counts": {
+    "ontology": 17425,
+    "runtime": 13233,
+    "dialogue": 8342,
+    "policy": 7470,
+    "dialog_moves": 6006,
+    "metaphor": 343,
+    "human_signals": 309,
+    "identity": 18
+  },
+  "substrate_layers": [
+    "ontology",
+    "dialogue",
+    "metaphor",
+    "dialog_moves",
+    "human_signals"
+  ],
+  "substrate_entries": 32425,
+  "substrate_bytes": 26794668,
+  "source_kind_counts": {
+    "research_format": 21435,
+    "curated": 14342,
+    "txt": 11814,
+    "jsonl": 1909,
+    "research_synthesis": 420,
+    "research_import": 198,
+    "empty": 3028
+  },
+  "source_file_top": {
+    "знания.txt": 22053,
+    "brain/": 13759,
+    "haskell.txt": 8146,
+    "datalog.txt": 2200,
+    "haskell_sql_bridge.txt": 1980,
+    "sql.txt": 1980,
+    "empty": 3028
+  },
+  "loader": {
+    "module": "QxFx0.Semantic.Network.Substrate",
+    "function": "loadBrainKB",
+    "allowed_layers": [
+      "ontology",
+      "dialogue",
+      "metaphor",
+      "dialog_moves",
+      "human_signals"
+    ],
+    "min_philosophical_triggers": 2,
+    "absent_behavior": "returns [] and Bootstrap logs a WARN; the substrate layer is empty and only the explicit corpus layer routes"
+  },
+  "verification": {
+    "checksum_command": "sha256sum -c docs/operations/brain_kb.sha256",
+    "note": "run from the repository root; the checksum file names brain_kb.jsonl relative to the root"
+  }
+}

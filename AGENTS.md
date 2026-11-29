@@ -1529,3 +1529,15 @@ re-observe before treating as real).
   sha256 `6870e697…`. Tools: `scripts/eval/p1_packet.py` (12 self-test cases)
   and `scripts/eval/p1_score.py` (15), allowlist §1 15 → 17. Pre-registration:
   `docs/closure/P1_LABELS_PREREG_2026-11-28.md`.
+
+- **P6 publication/closure decisions 2026-11-29 (docs only)**: `brain_kb.jsonl`
+  stays private (P6-D1 = A) — 42.1 MiB / 53 146 lines / sha256
+  `68e6ca17…`, gitignored, 32 425 entries in the five substrate layers.
+  Identity is pinned by `docs/operations/brain_kb_manifest.json` +
+  `brain_kb.sha256` (`sha256sum -c`); publication B/C is deferred until an
+  ownership/license determination and a content review. ADR-0054 §6 now
+  records the Stage-1 exit date (2026-10-07, ADR-0055); the acceptance date
+  2026-09-29 is unchanged. The external-review packet is prepared
+  (`docs/closure/P6_EXTERNAL_REVIEW_PACKET_2026-11-29.md`) but **unsigned** —
+  the reviewer is a human, so P6 is not closed. Decisions record:
+  `docs/closure/P6_PUBLICATION_DECISION_2026-11-29.md`.

@@ -1,7 +1,11 @@
 # brain_kb.jsonl — provenance and restore contract
 
-Status: **OPEN OPS TASK** (audit 2026-08-23, register item P3-8).
+Status: **EXTERNAL DATA — PRIVATE BY DECISION** (P6-D1, 2026-11-29;
+audit 2026-08-23 item P3-8 restored 2026-09-21).
 The file is NOT in the repository (gitignored external data source).
+Its identity is pinned by `docs/operations/brain_kb_manifest.json` and
+`docs/operations/brain_kb.sha256`; the publication decision is recorded in
+`docs/closure/P6_PUBLICATION_DECISION_2026-11-29.md`.
 
 ## What the runtime expects
 
@@ -33,6 +37,15 @@ The file is NOT in the repository (gitignored external data source).
 - The substrate layer built from it routes associative traversal
   only; it never surfaces in output (doctrine: Substrate Network,
   AGENTS.md 2026-06-20 section).
+
+## Identity manifest (2026-11-29)
+
+`sha256sum -c docs/operations/brain_kb.sha256` from the repository root
+verifies the installed copy. `docs/operations/brain_kb_manifest.json` pins
+the size, line count, layer census, substrate subset and loader contract.
+A copy that does not match the checksum is not the measured artifact; do
+not "fix" the manifest to match an unknown file — re-run the census and
+record the new acquisition explicitly.
 
 ## Integration record (2026-09-21, operator decision: substrate ON)
 
@@ -66,8 +79,8 @@ The file is NOT in the repository (gitignored external data source).
 2. Verify the WARN disappears and the bootstrap INFO line reports a
    nonzero entry count.
 3. Re-run `Test.Suite.SubstrateNetwork` (6 tests) as a smoke check.
-4. Record the entry count and acquisition source in this file,
-   replacing the "undocumented" sentence above.
+4. Record the entry count and acquisition source in this file and refresh
+   `docs/operations/brain_kb_manifest.json` + `brain_kb.sha256`.
 
 ## Alternatives if no copy exists
 

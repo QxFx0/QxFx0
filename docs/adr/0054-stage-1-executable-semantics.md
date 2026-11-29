@@ -161,6 +161,9 @@ sunset, nothing needs unwinding.
 - Mechanical exit numbers (§2.5) reproduced in CI, not locally.
 - Human leg recorded with the landed rater doctrine; thresholds
   preset above, not fitted after.
+- Stage-1 exit (mechanical PASS + human leg CONFIRMED 20/20) is
+  recorded in ADR-0055 (2026-10-07); this ADR's acceptance date
+  (2026-09-29) is unchanged.
 - This ADR itself: operator review (the reviewer in this
   workflow) flips `Proposed` → `Accepted` before any Stage-1
   artifact lands.
