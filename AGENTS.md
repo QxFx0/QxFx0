@@ -1479,3 +1479,53 @@ re-observe before treating as real).
   `QxFx0.Self.Conatus` references); fixed in `b6f4dc6`
   (`HISTORICAL_RENAMES` allowance, red-checked), re-run CI Core Contract
   `45972666308` and CI Fast `45972666321` both green.
+
+- **P5-A landed 2026-11-28 (`92f9f9e`)**: state-integrity unit and reference
+  (ADR-0057 **Accepted**, interpretation A — owner 2026-11-27). New pure
+  total `referenceStateIntegrity m c = log1p(m) + 0.5·log1p(c)`
+  (`Self/StateIntegrity.hs`): one unit is one weighted nat of the `log1p`
+  functional, and `R0` is a function of the installed resources, not a global
+  constant. The seven floors stay 0.0–7.0 and remain reachable only through
+  violations; no threshold, consumer or wire key changed.
+  `currentMathVersion` 6 → 7 is **documentary**. Evidence: 12-turn
+  equivalence lock (`p5-lock-20261128`, same session ids, fresh DB per arm) —
+  12/12 traces identical under the default ignores plus `trcRegimeVersion`,
+  without that ignore the only path is `trcRegimeVersion: 6 != 7` on all 12,
+  and 12/12 surfaces byte-identical; 200-turn strict capture — 20/20 first
+  turns `siScalar == R0` exactly, range 14.0949523–14.6705986 inside
+  `[R0, R0+0.25·log1p(10)]`, 10 distinct values, median 14.520102; snapshots
+  11/11; docs gate and `check_architecture.sh` green; matrix
+  `matrix-20261128` 10/10 exit 0, **4 507** cases (unit 1 897, fast 1 999,
+  property 245, integration 47, main-http 23, slow-http 23, slow-lifecycle
+  11, main-runtime 106, slow-state 50, slow-runtime 106), tree
+  byte-identical start→end (`9b0aac8a…`). The main core slice (1 261) was
+  not re-run (OOM contour); `M5Regime`/`SelfStateIntegrity` are also in unit
+  and fast. Findings: **F1** the first red check (wrong `m` at 1e-4) did not
+  fail — a one-unit `m` error is 2.5e-6, below the tolerance; the pin now
+  asserts the closed form at 1e-12 and the same mutation fails exactly one
+  pin. **F2** the strict capture derives `m = 398 715`, not 398 713
+  (`R0` moves by 5e-6, no floor moves). **F3** the exact `R0 = 14.0949523`
+  is 14.0949 truncated / 14.0950 rounded; the closed-form pin is
+  authoritative. Result: `docs/closure/P5_SCALE_RESULT_2026-11-28.md`.
+- **P1 packet + pre-registration 2026-11-28 (evidence-only, no runtime
+  change)**: strict capture `p1-strict-20261128` of the 200-turn P2 corpus
+  (HEAD `b5c2ee9`, clean tree, binary `63b62802…`, corpus `49b6d6c3…`) —
+  **200/200** turns, 200/200 regime records, 0 hard-trigger Protocol B,
+  0 contour exits, 0 moves, encoder `[2]`, 180 residual + 180 window samples,
+  residual max 0.160, wall **1 h 51 min**, median 23.3 s/turn, surfaces
+  55–508 chars, none empty, 0 availability banners. Strict produced 0 exits
+  and 0 moves where the degraded capture of the same corpus produced 2 and 4
+  — the packet is drawn from a calmer trajectory and a rater sees no
+  move-layer line. Blind packet `p1-packet-20261128`: 200 JSONL rows carrying
+  only `id`/`prompt`/`response`, seed `20261128`, packet sha256
+  `a485365d…`, key sha256 `4e6dc967…` (key gitignored, sealed). Owner
+  decisions 2026-11-28: D2 gestalt 0–4 only; D2a mechanical 1-vs-2 rule
+  (acknowledging the topic is not engagement); D3 pass bar ≥ 70 % ≥ 3 and
+  ≤ 5 % ≤ 1; D4 point kappa ≥ 0.60 (CI reported, 0.50–0.60 inconclusive);
+  D5 pairs only. **D6 (rater and adjudicator names) is OPEN** — no label may
+  be produced before the names are recorded. Double subset fixed before
+  labeling: turns 1+6 of every dialogue plus turn 3 of the alphabetically
+  first dialogue of each arc = 50 rows, 2–3 per dialogue, all 10 arcs, id-list
+  sha256 `6870e697…`. Tools: `scripts/eval/p1_packet.py` (12 self-test cases)
+  and `scripts/eval/p1_score.py` (15), allowlist §1 15 → 17. Pre-registration:
+  `docs/closure/P1_LABELS_PREREG_2026-11-28.md`.

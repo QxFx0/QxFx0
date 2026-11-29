@@ -155,8 +155,10 @@ Pre-registration: `docs/closure/P5_SCALE_PREREG_2026-11-28.md`.
    plus `trcRegimeVersion`; without that ignore the only differing path is
    `trcRegimeVersion: 6 != 7` on all 12, and 12/12 surfaces are byte-identical.
 4. `render_snapshots.py --check` 11/11 — **PASS**.
-5. Unit / fast / property / integration green; docs gate green — **PASS**
-   (numbers in the result document).
+5. Unit / fast / property / integration green; docs gate green — **PASS**:
+   matrix `matrix-20261128` is 10/10 exit 0, **4 507** cases, tree
+   byte-identical start→end (unit 1 897, fast 1 999, property 245,
+   integration 47, runtime/http/slow as recorded in the result document).
 6. Red check — **PASS after one finding**. The first attempt (a pin expecting
    `R0` from the wrong `m` at 1e-4) did **not** fail: a one-unit `m` error is
    2.5·10⁻⁶, below the tolerance. The pin now asserts the closed form at

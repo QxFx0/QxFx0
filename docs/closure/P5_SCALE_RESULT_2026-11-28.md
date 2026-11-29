@@ -105,4 +105,28 @@ upgraded.
 
 ## 6. Landing matrix
 
-PENDING — recorded after the 10-step matrix runs on the committed tree.
+Matrix `matrix-20261128` on HEAD `92f9f9e` (clean tree; content hash
+`9b0aac8af9753d86ef239bfa898211312f89bfeaf1b39da2ae0d8bcf347acc28`),
+2026-11-28T14:08:16Z → 19:44:51Z, **10/10 steps exit 0**, tree
+byte-identical start→end:
+
+| step | cases | wall |
+|---|---|---|
+| unit | 1 897 | 81 s |
+| fast | 1 999 | 3 422 s |
+| property | 245 | 32 s |
+| integration | 47 | 619 s |
+| main-http | 23 | 541 s |
+| slow-http | 23 | 568 s |
+| slow-lifecycle | 11 | 449 s |
+| main-runtime | 106 | 5 222 s |
+| slow-state | 50 | 3 896 s |
+| slow-runtime | 106 | 5 363 s |
+| **total** | **4 507** | **5 h 36 min** |
+
+The P4 matrix was 4 493; the difference is the 7 new `R0` pins in each of
+unit and fast (+14). The main core slice (1 261 cases) was **not** re-run —
+the same OOM contour as every landing since 2026-10-28; `M5Regime` and
+`SelfStateIntegrity` also live in unit and fast, so the version bump is
+covered there. The main-runtime leg spent 87 min (one long render turn), not
+a stall; it completed green.

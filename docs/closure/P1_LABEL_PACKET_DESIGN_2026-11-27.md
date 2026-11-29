@@ -1,10 +1,10 @@
 # P1 — label packet design (DRAFT, 2026-11-27)
 
-- **Status**: **DRAFT — not pre-registered.** On 2026-11-27 the owner chose the
-  corpus (**B: fresh strict-mode capture**, §2). The capture and the packet are
-  **done** (2026-11-28); the rubric, threshold, kappa gate, context window and
-  rater identity are still **OPEN** (§8). No rater has been named and no label
-  exists yet; no number in this document is a quality measurement.
+- **Status**: **PRE-REGISTERED 2026-11-28**
+  (`docs/closure/P1_LABELS_PREREG_2026-11-28.md`). The capture and the packet
+  are done; P1-D2/D2a/D3/D4/D5 are signed; **P1-D6 (rater and adjudicator
+  names) is still OPEN**, so no label exists and no label may be produced
+  before the names are recorded.
 - **Plan line this implements**: P1 needs a human rater, blind 0–4 labels on
   ≥ 200 turns, and a two-rater subset of ≥ 50 with kappa and adjudication.
 - **What this document is**: the packet/rubric design that has to be signed
@@ -100,12 +100,20 @@ adequacy label:
 | 3 | adequate: performs the requested act with a traceable basis; at most a minor language defect |
 | 4 | fully adequate: performs the act, the basis is explicit and consistent with the transcript, clean Russian |
 
-- **OPEN P1-D2**: is 0–4 a single gestalt label (above), or should the pilot50
-  R1–R4 also be recorded as diagnostics? Recording both doubles rater effort
-  but keeps continuity with the signed pilot instrument.
-- **OPEN P1-D3**: pass threshold. The pilot used `total >= 6` of 8. A 0–4
-  scale needs its own signed threshold (e.g. `>= 3`); do not infer it from the
-  pilot.
+- **SIGNED P1-D2 2026-11-28**: a single gestalt 0–4 label; the pilot R1–R4
+  are **not** recorded as diagnostics. Recording both would double rater
+  effort; continuity with the signed pilot instrument is not claimed.
+- **SIGNED P1-D2a 2026-11-28 — mechanical 1-vs-2 rule.** *Engagement* means
+  the response offers at least one of: a claim about the topic, a distinction,
+  or a grounded next step that names the topic and what would resolve it.
+  Acknowledging the topic alone is **not** engagement. A pure clarification
+  request («Укажи тему…») is 1; a refusal that states the limitation and
+  offers a path or a marked hypothesis is 2; a claim with a traceable basis
+  («Тезис: … Проверка: …») is 3; 4 additionally requires the basis to be
+  explicit and consistent with the transcript and the Russian to be clean.
+- **SIGNED P1-D3 2026-11-28**: pass bar **≥ 70 % of rows ≥ 3 and ≤ 5 % of
+  rows ≤ 1**. This is a calibration bar, not a release claim; a miss is
+  reported, not patched.
 - **OPEN**: whether the availability banner is ignored, scored as language, or
   scored as honesty. Strict mode removes the banner for this packet, so the
   question is only relevant if a later packet uses degraded captures.
@@ -122,19 +130,24 @@ adequacy label:
 - **Shipped to the rater**: the packet and the rubric only.
 - **Key**: `reports/eval_runs/p1-<date>/key.tsv` (gitignored), sha256 sealed
   in the pre-registration; unsealed only after both raters submit.
-- **OPEN P1-D5**: context window. Scoring a turn with its dialogue context is
-  more ecological but harder to blind and longer to read; scoring
-  prompt+response pairs matches the pilot50 procedure. Recommendation: pairs
-  for the first calibration, context as a second pass if kappa is acceptable.
+- **SIGNED P1-D5 2026-11-28**: prompt + response **pairs only**; the packet
+  was built without context (`packet.jsonl` keys are exactly
+  `id`/`prompt`/`response`). Context is a possible second pass, not this
+  calibration.
 
 ## 5. Double-rated subset and kappa
 
-- 50 of the 200 turns, stratified: 2–3 per dialogue (all 20 dialogues) and all
-  arc classes represented.
+- **Fixed before the first label**: turns 1 and 6 of every dialogue (40 rows),
+  plus turn 3 of the alphabetically first dialogue of each arc (10 rows) =
+  **50 rows**, 2–3 per dialogue, all 10 arcs represented. The sorted-id list
+  has sha256
+  `6870e697005567d1488015a070559d65eef5e2bf80a41276f4929e7b72e84954`.
 - Both raters score independently; no discussion before submission.
-- **Agreement**: weighted Cohen's kappa (quadratic weights) on the 0–4 labels,
-  with a bootstrap 95% CI; exact agreement and the confusion matrix are
-  reported alongside. **OPEN P1-D4**: gate (the pilot used `kappa >= 0.6`).
+- **SIGNED P1-D4 2026-11-28**: point estimate of quadratic weighted Cohen's
+  kappa **≥ 0.60**; the 95 % bootstrap CI, exact agreement and the confusion
+  matrix are reported alongside but the CI is **not** gated (n = 50 makes it
+  wide). A point estimate in [0.50, 0.60) is **inconclusive**, not a fail: it
+  requires a second pass, not a re-labelled first pass.
 - **Adjudication**: every disagreement of ≥ 2 points goes to a third
   adjudicator (owner), who sees both labels and the transcript and sets the
   final label; 1-point disagreements are recorded as-is and the final label is
@@ -142,10 +155,10 @@ adequacy label:
 - Single-rated turns keep rater 1's label; the double-rated subset is the only
   place where agreement is claimed.
 
-## 6. Scoring tool (planned)
+## 6. Scoring tool
 
-`scripts/eval/p1_score.py`, eval-only, with `--self-test` and registration in
-`docs/closure/PYTHON_SUPPLIER_ALLOWLIST.md` §1:
+`scripts/eval/p1_score.py` — written and self-tested **15/15** on 2026-11-28,
+registered in `docs/closure/PYTHON_SUPPLIER_ALLOWLIST.md` §1:
 
 - reads the key and the two label files;
 - validates ids, ranges (0–4) and completeness;
@@ -157,27 +170,31 @@ adequacy label:
 
 ## 7. Execution checklist
 
-1. Owner signs the remaining opens: rubric (P1-D2), threshold (P1-D3), kappa
-   gate (P1-D4), context (P1-D5), rater and adjudicator (P1-D6).
+1. Owner signs the opens — **DONE 2026-11-28** for P1-D2/D2a/D3/D4/D5;
+   **P1-D6 (rater and adjudicator names) remains OPEN**.
 2. Freeze the tree; record HEAD and the binary sha256 (the driver does this
-   itself in `meta.env`).
+   itself in `meta.env`) — **DONE** for the capture (`b5c2ee9`, `63b62802…`,
+   clean tree).
 3. Capture B — **DONE 2026-11-28** (`p1-strict-20261128`): 200/200 turns,
    200/200 regime records, 0 hard-trigger Protocol B, 0 contour exits; packet
    `p1-packet-20261128` built with seed `20261128`.
 4. Build the packet + key — **DONE 2026-11-28**; packet sha256 and seed
-   recorded in §2.
-5. Rater 1 and rater 2 score independently; no discussion.
+   recorded in §2; the key sha256 and the 50-row double subset are recorded in
+   `P1_LABELS_PREREG_2026-11-28.md`.
+5. Record the D6 names, then rater 1 and rater 2 score independently; no
+   discussion.
 6. Run `p1_score.py`; publish the result doc with kappa, CI and adjudications.
 7. Non-claims: this calibrates a rater and a rubric; it does not pass the
    500-prompt gate, does not upgrade M6-FELT, and does not certify release.
 
 ## 8. Open decisions (summary)
 
-| id | decision | options |
+| id | decision | status |
 |---|---|---|
-| P1-D1 | corpus | **DECIDED 2026-11-27: B (strict capture)** |
-| P1-D2 | rubric | gestalt 0–4 only / gestalt + pilot R1–R4 diagnostics |
-| P1-D3 | pass threshold | to be signed (do not infer from the pilot) |
-| P1-D4 | kappa gate | 0.6 (pilot precedent) / other |
-| P1-D5 | context | prompt+response pairs / full dialogue context |
-| P1-D6 | rater + adjudicator | named humans |
+| P1-D1 | corpus | **SIGNED 2026-11-27: B (strict capture)** |
+| P1-D2 | rubric | **SIGNED 2026-11-28: gestalt 0–4 only** |
+| P1-D2a | anchor clarification | **SIGNED 2026-11-28: mechanical 1-vs-2 rule** |
+| P1-D3 | pass threshold | **SIGNED 2026-11-28: ≥ 70 % ≥ 3 and ≤ 5 % ≤ 1** |
+| P1-D4 | kappa gate | **SIGNED 2026-11-28: point ≥ 0.60, CI reported** |
+| P1-D5 | context | **SIGNED 2026-11-28: pairs only** |
+| P1-D6 | rater + adjudicator | **OPEN — names before the first label** |
