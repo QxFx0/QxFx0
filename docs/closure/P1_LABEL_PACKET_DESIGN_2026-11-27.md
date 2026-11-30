@@ -148,10 +148,15 @@ adequacy label:
   matrix are reported alongside but the CI is **not** gated (n = 50 makes it
   wide). A point estimate in [0.50, 0.60) is **inconclusive**, not a fail: it
   requires a second pass, not a re-labelled first pass.
-- **Adjudication**: every disagreement of ≥ 2 points goes to a third
-  adjudicator (owner), who sees both labels and the transcript and sets the
-  final label; 1-point disagreements are recorded as-is and the final label is
-  the adjudicated one. Kappa is computed **before** adjudication.
+- **SIGNED P1-D6a 2026-11-30 — adjudicator is rater 1.** Every disagreement
+  of ≥ 2 points goes to the adjudicator (Глеб Г., who is also rater 1), who
+  sees both labels and the transcript and sets the final label; 1-point
+  disagreements are recorded as-is and the final label is the adjudicated
+  one. Kappa is computed **before** adjudication. Consequence, recorded
+  before the first label: final labels for |diff| ≥ 2 are
+  **self-adjudicated** and are not independent evidence; the result doc must
+  state this. A third-person adjudicator was the original design and remains
+  the stronger option for a later packet.
 - Single-rated turns keep rater 1's label; the double-rated subset is the only
   place where agreement is claimed.
 
@@ -171,7 +176,9 @@ registered in `docs/closure/PYTHON_SUPPLIER_ALLOWLIST.md` §1:
 ## 7. Execution checklist
 
 1. Owner signs the opens — **DONE 2026-11-28** for P1-D2/D2a/D3/D4/D5;
-   **P1-D6 (rater and adjudicator names) remains OPEN**.
+   **P1-D6 signed 2026-11-30** (rater 1 = Глеб Г., rater 2 = Иссак Н.,
+   adjudicator = Глеб Г., i.e. rater 1; P1-D6a records the
+   self-adjudication bias before the first label).
 2. Freeze the tree; record HEAD and the binary sha256 (the driver does this
    itself in `meta.env`) — **DONE** for the capture (`b5c2ee9`, `63b62802…`,
    clean tree).
@@ -197,4 +204,5 @@ registered in `docs/closure/PYTHON_SUPPLIER_ALLOWLIST.md` §1:
 | P1-D3 | pass threshold | **SIGNED 2026-11-28: ≥ 70 % ≥ 3 and ≤ 5 % ≤ 1** |
 | P1-D4 | kappa gate | **SIGNED 2026-11-28: point ≥ 0.60, CI reported** |
 | P1-D5 | context | **SIGNED 2026-11-28: pairs only** |
-| P1-D6 | rater + adjudicator | **OPEN — names before the first label** |
+| P1-D6 | rater + adjudicator | **SIGNED 2026-11-30: rater 1 = Глеб Г., rater 2 = Иссак Н., adjudicator = Глеб Г. (rater 1)** |
+| P1-D6a | adjudication independence | **SIGNED 2026-11-30: adjudicator is rater 1; self-adjudication bias recorded before the first label** |

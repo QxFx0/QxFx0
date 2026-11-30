@@ -1,9 +1,10 @@
 # Pre-registration — P1: blind 0–4 adequacy labels (2026-11-28)
 
 - **Status**: **PRE-REGISTERED. No label exists.** The packet is built and
-  sealed; the rater names (P1-D6) are not yet recorded, and no label may be
-  produced before they are. The predictions below are written before the
-  first label.
+  sealed; P1-D6 was signed on 2026-11-30 (rater 1 = Глеб Г., rater 2 =
+  Иссак Н., adjudicator = Глеб Г., i.e. rater 1), and P1-D6a records the
+  self-adjudication consequence before the first label. The predictions
+  below are written before the first label.
 - **Plan line this implements**: P1 — a human rater, blind 0–4 labels on
   ≥ 200 turns, and a two-rater subset of ≥ 50 with quadratic weighted kappa.
 - **Design**: `docs/closure/P1_LABEL_PACKET_DESIGN_2026-11-27.md`.
@@ -18,7 +19,8 @@
 | P1-D3 | pass bar | **≥ 70 % of rows ≥ 3 and ≤ 5 % of rows ≤ 1** (2026-11-28) |
 | P1-D4 | kappa gate | **point estimate ≥ 0.60**; the 95 % bootstrap CI is reported, not gated; 0.50–0.60 is *inconclusive*, not a fail (2026-11-28) |
 | P1-D5 | context | **prompt + response pairs only** (2026-11-28) |
-| P1-D6 | rater + adjudicator | **OPEN — names to be recorded before the first label** |
+| P1-D6 | rater + adjudicator | **rater 1 = Глеб Г., rater 2 = Иссак Н., adjudicator = Глеб Г. (rater 1)** (2026-11-30) |
+| P1-D6a | adjudication independence | **adjudicator is rater 1; self-adjudication bias recorded before the first label** (2026-11-30, §9) |
 
 ## 2. Stimulus (measured, frozen)
 
@@ -81,9 +83,10 @@ The rule and the hash are recorded here before any label exists.
    represented), independently; no discussion before submission.
 3. Kappa (quadratic weights) is computed **before** adjudication, with a
    seeded bootstrap 95 % CI, exact agreement and the confusion matrix.
-4. Every |difference| ≥ 2 goes to the adjudicator (owner), who sees both
-   labels and the transcript and sets the final label; 1-point disagreements
-   are recorded as-is and the final label is the adjudicated one.
+4. Every |difference| ≥ 2 goes to the adjudicator (P1-D6a: Глеб Г., who is
+   also rater 1), who sees both labels and the transcript and sets the final
+   label; 1-point disagreements are recorded as-is and the final label is the
+   adjudicated one.
 5. Single-rated rows keep rater 1's label. The pass bar is evaluated on the
    final labels; kappa is a property of the two independent passes.
 
@@ -125,7 +128,7 @@ questions.
 | B3 | kappa computed before adjudication, with the CI, exact agreement, confusion matrix and the |diff| ≥ 2 list |
 | B4 | the pass bar is evaluated exactly as signed; a miss is reported, not patched |
 | B5 | packet sha256 matches `a485365d…`; the key is unsealed only after both submissions |
-| B6 | `scripts/eval/p1_score.py --self-test` 15/15; no label before the D6 names are recorded |
+| B6 | `scripts/eval/p1_score.py --self-test` 15/15; no label before the D6 names are recorded (D6 signed 2026-11-30; D6a recorded the self-adjudication bias) |
 
 ## 7. Expected cost
 
@@ -140,3 +143,16 @@ not a 500-prompt gate (which stays **BLOCKED**), and not M6-FELT, M7 or
 readiness evidence. The 200 rows are a probe corpus, not a sample. A failed
 bar is a finding about this packet, not a verdict on the system; a passed bar
 is not a claim that the system is adequate in general.
+
+## 9. Amendment 2026-11-30 (signed before the first label)
+
+- **P1-D6**: rater 1 = Глеб Г.; rater 2 = Иссак Н.; adjudicator = Глеб Г.
+- **P1-D6a**: the adjudicator is the same person as rater 1. The original
+  design (§5 of the design doc) called for a *third* adjudicator. The owner
+  signed the rater-1 adjudicator instead, before any label exists.
+- **Consequence, recorded now**: final labels for rows with |diff| ≥ 2 are
+  self-adjudicated and are **not independent evidence**; the result doc must
+  say so. Kappa is still computed before adjudication over the two
+  independent passes, so the agreement measure is unaffected. A third-person
+  adjudicator remains the stronger option for a later packet.
+- No prediction, bar or rubric changed.

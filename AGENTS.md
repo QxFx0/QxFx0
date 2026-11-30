@@ -1522,8 +1522,11 @@ re-observe before treating as real).
   decisions 2026-11-28: D2 gestalt 0–4 only; D2a mechanical 1-vs-2 rule
   (acknowledging the topic is not engagement); D3 pass bar ≥ 70 % ≥ 3 and
   ≤ 5 % ≤ 1; D4 point kappa ≥ 0.60 (CI reported, 0.50–0.60 inconclusive);
-  D5 pairs only. **D6 (rater and adjudicator names) is OPEN** — no label may
-  be produced before the names are recorded. Double subset fixed before
+  D5 pairs only. **D6 signed 2026-11-30**: rater 1 = Глеб Г., rater 2 =
+  Иссак Н., adjudicator = Глеб Г. (also rater 1; **P1-D6a** records the
+  self-adjudication bias before the first label — final labels for
+  |diff| ≥ 2 are not independent evidence; kappa is computed before
+  adjudication). Double subset fixed before
   labeling: turns 1+6 of every dialogue plus turn 3 of the alphabetically
   first dialogue of each arc = 50 rows, 2–3 per dialogue, all 10 arcs, id-list
   sha256 `6870e697…`. Tools: `scripts/eval/p1_packet.py` (12 self-test cases)
